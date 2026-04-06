@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    text-align:center;
+    color:#333;
+}
+
+.container{
+    padding:40px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:80%;
+    max-width:600px;
+    margin:auto;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+img{
+    width:220px;
+    border-radius:15px;
+    margin:15px;
+}
+
+button{
+    background:#ff4d6d;
+    border:none;
+    padding:15px 25px;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff1f4b;
+}
+
+#mensaje{
+    display:none;
+    margin-top:20px;
+    font-size:20px;
+}
+
+/* corazones animados */
+
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:20px;
+    animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-100vh);}
+}
+
+</style>
+</head>
+
+<body>
+<div id="pantallaClave" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#ffdde1;display:flex;justify-content:center;align-items:center;flex-direction:column;font-family:Arial;text-align:center;">
+
+<h2>🔒 Un regalo solo para ti</h2>
+
+<p>Ingresa la clave para descubrirlo ❤️</p>
+
+<input type="password" id="clave" placeholder="Escribe la clave" style="padding:10px;border-radius:8px;border:none;font-size:16px;">
+
+<br><br>
+
+<button onclick="verificarClave()" style="padding:10px 20px;border:none;border-radius:8px;background:#ff4d6d;color:white;font-size:16px;">Entrar</button>
+
+<p id="error" style="color:red;"></p>
+
+</div>
+
+<script>
+function verificarClave(){
+
+var claveCorrecta = "Manuel" ;
+var claveUsuario = document.getElementById("clave").value;
+
+if(claveUsuario === claveCorrecta){
+document.getElementById("pantallaClave").style.display="none";
+}else{
+document.getElementById("error").innerText="Clave incorrecta ❤️";
+}
+
+}
+</script>
+}
+</script>
+<div class="container">
+
+<div class="card">
+
+<h1 contenteditable="true">Para mi amor ❤️</h1>
+
+<p contenteditable="true">
+Gracias por todo el esfuerzo que pones cada día, por tu dedicación y por el amor tan bonito que me das.
+Admiro mucho la paciencia y la forma en que siempre estás para apoyarme.
+
+Quiero que sepas que valoro cada detalle, cada momento y cada gesto que nace de tu corazón.
+Eres una persona muy especial para mí, alguien que llegó a mi vida para hacerla más feliz.
+
+Te amo profundamente y me siento agradecida de tenerte a mi lado.
+Eres la persona con la que quiero compartir mi vida, seguir creciendo juntos y construir muchos sueños más.
+</p>
+
+<img src="foto1.jpg">
+
+<p contenteditable="true">
+Recuerdas aquellos momentos en los que más pasamos sonriendo? 
+</p>
+
+<img src="foto2.jpg">
+
+<p contenteditable="true">
+Quiero vivir todas mis aventuras contigo
+</p>
+
+<button onclick="mostrarMensaje()">Haz clic si me amas ❤️</button>
+
+<p id="mensaje" contenteditable="true">
+Te amo mi niño guapo💕
+</p>
+
+</div>
+
+</div>
+
+<audio controls autoplay loop>
+<source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function mostrarMensaje(){
+document.getElementById("mensaje").style.display="block";
+}
+
+function corazones(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️😍🙊 ";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(corazones,500);
+
+</script>
+
+</body>
+</html>
